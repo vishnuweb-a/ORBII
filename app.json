@@ -3,6 +3,9 @@
     "name": "ORBII",
     "slug": "ORBII-54",
     "version": "1.0.0",
+    "updates": {
+      "enabled": false
+    },
     "orientation": "portrait",
     "icon": "./assets/images/ORBII_logo.jpeg",
     "scheme": "defaultsdk54",
@@ -38,6 +41,13 @@
           "dark": {
             "backgroundColor": "#000000"
           }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#ffffff"
         }
       ]
     ],
