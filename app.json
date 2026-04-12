@@ -7,7 +7,7 @@
       "enabled": false
     },
     "orientation": "portrait",
-    "icon": "./assets/images/ORBII_logo.jpeg",
+    "icon": "./assets/images/ORBII_logo.png",
     "scheme": "defaultsdk54",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
