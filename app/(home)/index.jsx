@@ -90,14 +90,18 @@ export default function Home() {
         </View>
         <Ionicons name="shield-checkmark" size={20} color="#007AFF" style={styles.shieldIconContainer} />
       </View>
-
+   
       <View style={styles.mapContainer}>
+          {/** commenting temporary the map feature  for testinng other parts and  features  
         {!location ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color="#007AFF" />
             <Text style={styles.loadingText}>Locating you...</Text>
-          </View>
+
+
+         </View>
         ) : (
+          
           <MapView style={StyleSheet.absoluteFillObject} provider={PROVIDER_GOOGLE} region={location} showsUserLocation={true} showsMyLocationButton={false}>
             <Marker coordinate={location}>
               <View style={styles.mapMarkerBlue}>
@@ -105,8 +109,11 @@ export default function Home() {
               </View>
             </Marker>
           </MapView>
+          
         )}
+          */}
       </View>
+      
 
       <View style={styles.bottomSheet}>
         <View style={styles.dragHandle} />
