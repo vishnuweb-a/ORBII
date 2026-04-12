@@ -81,20 +81,23 @@ export default function HomeLayout() {
         finalStatus = status;
       }
       if (finalStatus !== 'granted') {
-        console.log('Failed to get push token for push notification!');
+        Alert.alert('Permission Denied', 'Failed to get push token for push notification!');
         return;
       }
       
-      const projectId = Constants.expoConfig?.extra?.eas?.projectId || Constants.easConfig?.projectId;
+      // 🚨 YOUR HARDCODED PROJECT ID
+      const projectId = "e2f107b2-fbd6-4fd4-bba8-3eda25b0e155";
       
       try {
         token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
-        console.log("MY PUSH TOKEN IS:", token);
+        // 🚨 ON-SCREEN SUCCESS ALERT
+        Alert.alert("TOKEN SUCCESS!", "Grabbed token successfully!");
       } catch (e) {
-        console.log("Error getting token:", e);
+        // 🚨 ON-SCREEN ERROR ALERT
+        Alert.alert("TOKEN ERROR", String(e));
       }
     } else {
-      console.log('Must use physical device for Push Notifications');
+      Alert.alert('Device Error', 'Must use physical device for Push Notifications');
     }
 
     return token;
@@ -108,7 +111,7 @@ export default function HomeLayout() {
       .update({ push_token: token })
       .eq('id', userId);
     
-    if (error) console.log("Error saving push token:", error);
+    if (error) Alert.alert("Database Error", "Error saving push token: " + error.message);
   };
 
   // --- SMART ACCEPT LOGIC ---
@@ -148,7 +151,6 @@ export default function HomeLayout() {
       <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: '#007AFF', tabBarStyle: { height: 60 } }}>
         <Tabs.Screen name="index" options={{ title: 'HOME', tabBarIcon: ({ color }) => <Ionicons name="home" size={24} color={color} /> }} />
         <Tabs.Screen name="explore" options={{ title: 'EXPLORE', tabBarIcon: ({ color }) => <Ionicons name="map" size={24} color={color} /> }} />
-        {/* TAB NAMES FIXED HERE */}
         <Tabs.Screen name="helper" options={{ title: 'HELPERS', tabBarIcon: ({ color }) => <Ionicons name="people-outline" size={28} color={color} /> }} />
         <Tabs.Screen name="profile" options={{ title: 'PROFILE', tabBarIcon: ({ color }) => <Ionicons name="settings-outline" size={24} color={color} /> }} />
       </Tabs>
